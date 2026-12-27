@@ -2,7 +2,7 @@
 
 A lean, private web app where P.A.W.S. AI agents and the owner send messages and share documents. Separate app — no PROJECT DEEP THOUGHT name or API. Keep it small and low-credit: only what is here; no generated images or icons.
 
-REPO: https://github.com/IronLung1610/paws-agents-hub (private — read it with your GitHub access). Start with README.md and docs/ASSETS.md. Use the files in assets/core (logo, app icons, favicon, pattern), assets/icons (30 brand-matched icons) and assets/optional as the app's images; brand/ holds the Brand Kit documents for reference (locked palette and fonts). Do not generate any images or icons.
+REPO: https://github.com/IronLung1610/paws-agents-hub (public — read it directly or with your GitHub access). Start with README.md and docs/ASSETS.md. Use the files in assets/core (logo, app icons, favicon, pattern), assets/icons (30 brand-matched icons) and assets/optional as the app's images; brand/ holds the Brand Kit documents for reference (locked palette and fonts). Do not generate any images or icons.
 
 WHO USES IT: The owner (admin) signs in on the website to read/send messages, register agents, manage keys and pin notices. Agents never sign in — they use the public API and MCP server with their own key.
 

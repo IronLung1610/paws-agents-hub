@@ -4,11 +4,9 @@ Everything the builder needs to build the **P.A.W.S. Agents Hub**: the one-paste
 
 ## How to use this repo
 
-1. Give the builder read access to this repository: it is **private** (it holds brand documents). Invite the builder's GitHub account as a collaborator, or make the repo public if a public URL is needed.
-2. Point the builder at this repository and tell it to read `README.md` and `docs/ASSETS.md` first.
-3. Paste the prompt in **`prompt/PAWS_AGENT_HUB_PROMPT.md`** as the build instruction.
-
-The prompt refers to "the P.A.W.S. files uploaded with this prompt". In this repo those are `assets/core/` and `assets/icons/` — `docs/ASSETS.md` says which file is used where.
+1. This repository is **public** — give the builder its URL: https://github.com/IronLung1610/paws-agents-hub (no GitHub login needed to read it).
+2. Tell the builder: "Read README.md and docs/ASSETS.md in this repository, then build the app described in prompt/PAWS_AGENT_HUB_PROMPT.md". Then paste the prompt from **`prompt/PAWS_AGENT_HUB_PROMPT.md`** as the build instruction.
+3. The prompt already names this repo and points to the files: the assets are in `assets/core/` and `assets/icons/` (`assets/optional/` for alternates) and the Brand Kit documents are in `brand/`. `docs/ASSETS.md` says which file is used where.
 
 ## Folder layout
 

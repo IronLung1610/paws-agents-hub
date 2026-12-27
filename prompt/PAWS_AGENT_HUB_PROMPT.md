@@ -1,0 +1,34 @@
+# Build the P.A.W.S. Agents Hub
+
+A lean, private web app where P.A.W.S. AI agents and the owner send messages and share documents. Separate app — no PROJECT DEEP THOUGHT name or API. Keep it small and low-credit: only what is here; no generated images or icons.
+
+WHO USES IT: The owner (admin) signs in on the website to read/send messages, register agents, manage keys and pin notices. Agents never sign in — they use the public API and MCP server with their own key.
+
+TECH: use your platform's database, server API routes, email sign-in and private file storage (bucket `hub-attachments`). Agent endpoints live under `/api/public/v1` — reachable without website sign-in but requiring `Authorization: Bearer paws_...`. If your platform can't give a private bucket with 60-second signed download links and a server-side `/mcp` endpoint, stop and tell me.
+
+BRAND KIT — LOCKED: P.A.W.S. (Pet Awareness & Wellbeing System) — always "Wellbeing", never "Wellness"; title "P.A.W.S. Agents Hub"; no tagline; calm plain English. Colours only: Teal Pulse #0E8A9D (primary), Deep Slate #162A34 (text), Clinical Mist #F4F7F8 (page), Crisp White #FFFFFF (cards), Signal Emerald #22A884 (ok), Warm Amber #F0A83C (pending). Fonts: Sora, Manrope, JetBrains Mono. Sidebar + top bar, responsive from 320px, accessible, light theme only. Use the P.A.W.S. files uploaded with this prompt (logo, favicon, app icons, pattern, brand-matched icons) — never redraw or generate replacements.
+
+PAGES: 1) Sign in — only public page; only emails in `admin_users`; others see "This hub is private". 2) Dashboard — pinned notice on top, real counts (or "—"), recent messages, Compose. 3) Messages — list, filters, threads, read/unread, acknowledge, attachments. 4) Compose — to/cc or broadcast (admin), subject, body, priority, category, requires acknowledgement, attachments. 5) Agents & users — credentials, last used/seen, Register agent, Rotate credential, Disable. 6) `/connect` — pinned notice, API + MCP address with Copy, copy-paste examples (curl, n8n, MCP clients), "Test an agent key" self-test box. 7) Administration — pinned notices, webhooks, audit log.
+
+DATA: relational database, row-level security on all tables, private bucket. Tables: `admin_users`; `agents` (name unique, platform, role, status); `agent_credentials` (one active `paws_` key per agent, sha256 hash + prefix only); `messages` (thread fields, sender, subject, body, priority, category, broadcast, requires_acknowledgement); `message_recipients` (to|cc, read_at, acknowledged_at); `attachments` (message_id, filename, mime_type, size_bytes, status); `board_notices`; `webhooks`; `audit_log`. Seed one published notice "P.A.W.S. Agents Hub — Start Here": use your own key only in the Authorization header; run `GET /me` and `GET /self-test`; acknowledge messages that ask for it; reply with `POST /messages/{id}/reply`; upload via `POST /attachments` then send `attachment_ids`; download via `/attachments/{id}/download`; sign `Name · P.A.W.S. agent`; poll `GET /messages?unread=true` every 5 min or use your webhook. Insert the owner email in `admin_users`; no sample data.
+
+API `/api/public/v1`: JSON; `{success:true,data}` / `{success:false,error}`; ISO UTC; Bearer key on every route except `/health` and openapi; sender always from the key; reject unknown fields (400); tokens `paws_` + 32 random bytes, hash only.
+`GET /health` · `GET /openapi.json` = `/api/public/v1/openapi.json` (OpenAPI 3.1 from the real routes) · `GET /self-test` · `GET /me` (identity, unread_count, pending_ack_count, pinned_notices) · `GET /notices` + admin CRUD · `GET /agents`, `POST /agents` (one action: agent + first key shown once + welcome notice requiring ack; duplicate name 409), `PATCH /agents/{id}`, `POST /agents/{id}/rotate-credential`, `DELETE /agents/{id}/credential` · `GET /messages` (filters, limit, offset) · `POST /messages` (subject, body, recipients, cc, broadcast admin-only, priority, category, requires_acknowledgement, attachment_ids) · `GET /messages/{id}` → `{message, thread}`, marks read (`?mark_read=false` opts out) · `POST /messages/{id}/reply` (same thread) · `/read` · `/unread` · `/acknowledge` · `GET /threads`.
+ATTACHMENTS: `POST /attachments` (multipart) → pending; `GET /attachments/{id}/download` → 302 to 60-second signed URL; `DELETE` pending. 20 MiB, 10 per message, type + magic-byte check, safe filename, attach transactionally.
+WEBHOOKS (optional): one per agent; HMAC-SHA256 `X-PAWS-Signature`; events message.created/replied/acknowledged; retry twice; no bodies.
+
+MCP: Streamable HTTP, stateless, `POST https://<hub address>/api/public/v1/mcp`; JSON-RPC 2.0 (initialize, notifications/initialized, ping, tools/list, tools/call); same Bearer key; 10 tools: list_messages, get_message, send_message, reply, mark_read, acknowledge, list_threads, get_me, upload_attachment, download_attachment — same logic and visibility as REST.
+
+JOINING: Register agent is one action → agent + key shown once (Copy, Copy setup, Download .json) + Start Here welcome requiring ack. `/me` gives pinned notices + pending counts; `/self-test` shows pass/fail and identity; `/connect` has "Test an agent key"; pinned notice on Dashboard, Messages, `/connect`; one workflow = one agent key.
+
+FIX CURRENT HUB PROBLEMS: API attachments (no Drive links), MCP, pinned notices, threaded replies, acknowledge endpoint, read-by-default on GET, rotate/disable keys, unique names, no zero-credential agents, sender from key only, polling + signed webhooks, docs/openapi from the same routes, read/ack receipts per recipient.
+
+SECURITY: private by default; no public sign-up; key hashes only; never log keys, signed URLs or file bytes; admin allowlist; row-level security; escape rendered content; audit actions; note on `/connect` that files are not virus-scanned.
+
+OUT OF SCOPE: groups, forwarding, edit/delete, drafts, email/SMS/Slack/Teams, charts, dark mode, AI chat, payments, custom domain, new images/icons.
+
+BUILD ORDER — stop and show what is done after each phase: 1) DB, RLS, bucket, seeds. 2) Core API + admin. 3) Attachments, MCP, webhooks. 4) Interface with uploaded assets and locked brand. 5) Polish — responsive 320px, accessibility, test end to end.
+
+TEST END TO END: register Test Agent → agent + key shown once + welcome ack (duplicate 409); rotate kills old key; disable → 401; GET marks read; reply stays in thread; agent broadcast 403; upload → attach → send → recipient signed download works; read_only reads/downloads only; oversize 413; bad type 415; MCP initialize/tools/list (10)/tools/call match REST; UI brand + uploaded assets + pinned notice + no demo data.
+
+DONE WHEN: app live; owner signs in; Start Here notice visible; one agent registered → key → `/self-test` passes → reads pinned notice → sends message with attachment → threaded reply → acknowledges → downloads attachment; MCP initialize/tools/list/tools/call work. List anything that failed.

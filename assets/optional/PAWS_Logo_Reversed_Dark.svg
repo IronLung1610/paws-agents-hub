@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <rect width="1200" height="320" fill="#162A34"/>
+  <g transform="translate(48, 32) scale(0.25)">
+    
+  <defs>
+    <linearGradient id="pawsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A8D6"/>
+      <stop offset="55%" stop-color="#0E8A9D"/>
+      <stop offset="100%" stop-color="#0D8F7D"/>
+    </linearGradient>
+  </defs>
+  <rect x="86" y="86" width="852" height="852" rx="196" ry="196" fill="url(#pawsGrad)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 380 285 A 255 255 0 0 1 765 512" stroke="#BCEAF2" stroke-width="14" opacity="0.85"/>
+    <path d="M 765 512 A 255 255 0 0 1 512 767" stroke="#BCEAF2" stroke-width="14" opacity="0.85"/>
+    <path d="M 340 710 A 255 255 0 0 1 340 314" stroke="#BCEAF2" stroke-width="14" opacity="0.85"/>
+    <path d="M 420 345 A 205 205 0 0 1 717 512" stroke="#5ED4B3" stroke-width="12" opacity="0.8"/>
+    <path d="M 717 512 A 205 205 0 0 1 512 717" stroke="#5ED4B3" stroke-width="12" opacity="0.8"/>
+    <path d="M 385 660 A 205 205 0 0 1 385 364" stroke="#5ED4B3" stroke-width="12" opacity="0.8"/>
+  </g>
+  <g fill="#FFFFFF">
+    <ellipse cx="352" cy="492" rx="54" ry="74" transform="rotate(-14 352 492)"/>
+    <ellipse cx="456" cy="396" rx="50" ry="76" transform="rotate(-5 456 396)"/>
+    <ellipse cx="568" cy="396" rx="50" ry="76" transform="rotate(5 568 396)"/>
+    <ellipse cx="672" cy="492" rx="54" ry="74" transform="rotate(14 672 492)"/>
+    <path d="M 512 496 C 455 496 420 538 390 578 C 356 622 350 676 388 702 C 424 726 466 692 512 692 C 558 692 600 726 636 702 C 674 676 668 622 634 578 C 604 538 569 496 512 496 Z"/>
+  </g>
+
+  </g>
+  <text x="348" y="168" font-family="Plus Jakarta Sans, Sora, Inter, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="4" fill="#FFFFFF">P.A.W.S</text>
+  <text x="352" y="222" font-family="Inter, Manrope, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="4.5" fill="#F4F7F8">PET AWARENESS AND WELLBEING SYSTEM</text>
+</svg>
